@@ -45,3 +45,35 @@ float view_max(view2d v) {
         m = *view_at(v, i, j);
   return m;
 }
+
+static bool fits(view2d a, view2d b, view2d c) {
+  return a.cols == b.rows && c.rows == a.rows && c.cols == b.cols;
+}
+
+bool matmul_ijk(view2d a, view2d b, view2d c) {
+  if (!fits(a, b, c))
+    return false;
+  for (size_t i = 0; i < a.rows; i++)
+    for (size_t j = 0; j < b.cols; j++) {
+      float s = 0;
+      for (size_t k = 0; k < a.cols; k++)
+        s += *view_at(a, i, k) * *view_at(b, k, j);
+      *view_at(c, i, j) = s;
+    }
+  return true;
+}
+
+bool matmul_ikj(view2d a, view2d b, view2d c) {
+  if (!fits(a, b, c))
+    return false;
+  for (size_t i = 0; i < c.rows; i++)
+    for (size_t j = 0; j < c.cols; j++)
+      *view_at(c, i, j) = 0;
+  for (size_t i = 0; i < a.rows; i++)
+    for (size_t k = 0; k < a.cols; k++) {
+      float x = *view_at(a, i, k);
+      for (size_t j = 0; j < b.cols; j++)
+        *view_at(c, i, j) += x * *view_at(b, k, j);
+    }
+  return true;
+}

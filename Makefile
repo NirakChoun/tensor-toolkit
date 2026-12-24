@@ -20,3 +20,7 @@ clean:
 build/inspect: main.c $(LIB) $(HDR)
 	@mkdir -p build
 	@$(CC) $(CFLAGS) $(DEBUG) main.c $(LIB) -o $@ -lm
+
+build/bench: bench.c $(LIB) $(HDR)
+	@mkdir -p build
+	@$(CC) $(CFLAGS) -O2 bench.c $(LIB) -o $@ -lm
