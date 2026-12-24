@@ -16,3 +16,7 @@ clean:
 	@rm -rf build
 
 .PHONY: test clean
+
+build/inspect: main.c $(LIB) $(HDR)
+	@mkdir -p build
+	@$(CC) $(CFLAGS) $(DEBUG) main.c $(LIB) -o $@ -lm
