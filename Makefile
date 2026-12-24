@@ -1,8 +1,8 @@
 CC := /opt/homebrew/opt/llvm/bin/clang
 CFLAGS = -std=c2x -Wall -Wextra -Wpedantic -Wconversion -Iinclude
-DEBUG  = -g -O0 -fsanitize=address,undefined
-LIB    = $(wildcard src/*.c)
-HDR    = $(wildcard include/*.h)
+DEBUG  = -g -O0 -fsanitize=address,undefined -fno-sanitize-recover=undefined
+LIB    = $(filter-out src/main.c,$(wildcard src/*.c))
+HDR    = $(wildcard include/*.h tests/*.h)
 TESTS  = $(patsubst tests/%.c,build/%,$(wildcard tests/*.c))
 
 test: $(TESTS)

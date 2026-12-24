@@ -7,4 +7,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: make test CFLAGS="-std=c2x -Wall -Wextra -Wpedantic -Wconversion -Werror -Iinclude"
+      - run: make test CC=clang CFLAGS="-std=c2x -Wall -Wextra -Wpedantic -Wconversion -Werror -Iinclude"
