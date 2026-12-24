@@ -69,3 +69,33 @@ t_status tensor_set(tensor *t, const size_t *index, float value) {
     t->data[at] = value;
   return s;
 }
+
+t_status tensor_append(tensor *t, float value) {
+  if (t->rank != 1)
+    return T_BAD_ARG;
+  if (t->count == t->capacity) {
+    size_t cap, bytes;
+    if (!mul_size(t->capacity, 2, &cap))
+      return T_OVERFLOW;
+    if (!mul_size(cap, sizeof(float), &bytes))
+      return T_OVERFLOW;
+    float *grown = realloc(t->data, bytes);
+    if (!grown)
+      return T_NO_MEMORY; /* t is unchanged and still valid */
+    t->data = grown;
+    t->capacity = cap;
+  }
+  t->data[t->count++] = value;
+  t->shape[0] = t->count;
+  return T_OK;
+}
+
+t_status tensor_dot(const tensor *a, const tensor *b, float *out) {
+  if (a->rank != 1 || b->rank != 1 || a->count != b->count)
+    return T_BAD_ARG;
+  double sum = 0;
+  for (size_t i = 0; i < a->count; i++)
+    sum += (double)a->data[i] * b->data[i];
+  *out = (float)sum;
+  return T_OK;
+}
