@@ -9,8 +9,8 @@ I built it from a guided project to practice C: memory layout, ownership, and av
 You need `make` and a recent Clang.
 
 ```sh
-make test CC=clang
-make build/inspect CC=clang
+make test
+make build/inspect
 ./build/inspect 0x3E00
 ```
 
@@ -25,7 +25,9 @@ x + x    fits int32
 x * x    fits int32
 ```
 
-The Makefile defaults to Homebrew Clang on Apple Silicon, so on that setup you can leave out `CC=clang`.
+The Makefile uses Homebrew Clang if it finds it, and otherwise the `clang` on your PATH. To pick another one, add `CC=...`.
+
+On a Mac, install Homebrew Clang first (`brew install llvm`). With Apple clang 17 on macOS 26, every program built with AddressSanitizer hangs at startup, even an empty one.
 
 ## What's Inside
 
