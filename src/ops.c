@@ -7,7 +7,7 @@ static float do_add(float x, float y) { return x + y; }
 static float do_mul(float x, float y) { return x * y; }
 static float do_relu(float x, float y) {
   (void)y;
-  return x > 0 ? x : 0;
+  return x < 0 ? 0 : x; /* NaN < 0 is false, so NaN stays NaN */
 }
 
 static const struct {
@@ -19,14 +19,23 @@ static const struct {
     [OP_RELU] = {do_relu, 1},
 };
 
+static bool same_shape(const tensor *a, const tensor *b) {
+  if (a->rank != b->rank)
+    return false;
+  for (size_t d = 0; d < a->rank; d++)
+    if (a->shape[d] != b->shape[d])
+      return false;
+  return true;
+}
+
 t_status tensor_apply(op_kind op, const tensor *a, const tensor *b,
                       tensor *out) {
   if ((unsigned)op >= OP_COUNT)
     return T_BAD_ARG;
-  if (a->count != out->count)
+  if (!same_shape(a, out))
     return T_BAD_ARG;
   bool binary = table[op].inputs == 2;
-  if (binary && (!b || b->count != a->count))
+  if (binary && (!b || !same_shape(a, b)))
     return T_BAD_ARG;
   for (size_t i = 0; i < a->count; i++)
     out->data[i] = table[op].fn(a->data[i], binary ? b->data[i] : 0);
