@@ -5,8 +5,8 @@
 
 typedef enum { OP_ADD, OP_MUL, OP_RELU, OP_COUNT } op_kind;
 
-/* out must already have the same number of elements as a.
-   b may be NULL for relu, which ignores it. */
+/* a, b and out must have the same shape. out may be a or b.
+   b may be NULL for relu, which ignores it. NaN stays NaN. */
 t_status tensor_apply(op_kind op, const tensor *a, const tensor *b, tensor *out);
 
 typedef struct { unsigned sign, exponent, mantissa; } half_parts;
