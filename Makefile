@@ -21,6 +21,11 @@ build/bench: bench.c $(LIB) $(HDR)
 	@mkdir -p build
 	@$(CC) $(CFLAGS) -O2 bench.c $(LIB) -o $@ -lm
 
+# The same benchmark without vectorizing, to see the loop order on its own.
+build/bench-novec: bench.c $(LIB) $(HDR)
+	@mkdir -p build
+	@$(CC) $(CFLAGS) -O2 -fno-vectorize -fno-slp-vectorize bench.c $(LIB) -o $@ -lm
+
 clean:
 	@rm -rf build
 

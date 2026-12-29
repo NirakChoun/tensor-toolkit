@@ -53,10 +53,14 @@ The i-k-j order reads memory row by row, so it uses every float in each cache li
 
 ## Testing
 
-`make test` runs every test with AddressSanitizer and UndefinedBehaviorSanitizer. GitHub Actions repeats them on Linux with warnings as errors.
+`make test` runs every test with AddressSanitizer and UndefinedBehaviorSanitizer. The FP16 decoder is compared with the compiler's own FP16 type on all 65,536 bit patterns. GitHub Actions repeats the tests on Linux with warnings as errors.
 
 ## Limits
 
 - At most 4 dimensions
 - `float` data only
 - One thread
+
+## License
+
+MIT
