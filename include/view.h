@@ -21,7 +21,8 @@ static inline float *view_at(view2d v, size_t i, size_t j) {
 }
 
 float view_sum(view2d v);
-float view_min(view2d v); /* needs at least one element */
+/* Both need at least one element, and return NaN if any element is NaN. */
+float view_min(view2d v);
 float view_max(view2d v);
 
 /* c must not overlap a or b. Returns false if the shapes don't fit. */

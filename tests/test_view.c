@@ -1,5 +1,6 @@
 #include "check.h"
 #include "view.h"
+#include <math.h>
 
 int main(void) {
   float d[6] = {0, 1, 2, 3, 4, 5};
@@ -25,5 +26,12 @@ int main(void) {
 
   *view_at(view_row(r, 0), 0, 1) = 10; /* write through a slice */
   CHECK(d[1] == 10);
+
+  for (size_t at = 0; at < 4; at++) { /* NaN wins from every position */
+    float e[4] = {1, 2, 3, 4};
+    e[at] = NAN;
+    CHECK(isnan(view_min(view_row_major(e, 2, 2))));
+    CHECK(isnan(view_max(view_row_major(e, 2, 2))));
+  }
   REPORT("view");
 }

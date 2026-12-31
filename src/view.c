@@ -1,4 +1,5 @@
 #include "view.h"
+#include <math.h>
 
 view2d view_row_major(float *data, size_t rows, size_t cols) {
   return (view2d){data, rows, cols, cols, 1};
@@ -31,18 +32,26 @@ float view_sum(view2d v) {
 float view_min(view2d v) {
   float m = *view_at(v, 0, 0);
   for (size_t i = 0; i < v.rows; i++)
-    for (size_t j = 0; j < v.cols; j++)
-      if (*view_at(v, i, j) < m)
-        m = *view_at(v, i, j);
+    for (size_t j = 0; j < v.cols; j++) {
+      float x = *view_at(v, i, j);
+      if (isnan(x))
+        return x; /* every comparison with NaN is false, so check it first */
+      if (x < m)
+        m = x;
+    }
   return m;
 }
 
 float view_max(view2d v) {
   float m = *view_at(v, 0, 0);
   for (size_t i = 0; i < v.rows; i++)
-    for (size_t j = 0; j < v.cols; j++)
-      if (*view_at(v, i, j) > m)
-        m = *view_at(v, i, j);
+    for (size_t j = 0; j < v.cols; j++) {
+      float x = *view_at(v, i, j);
+      if (isnan(x))
+        return x; /* every comparison with NaN is false, so check it first */
+      if (x > m)
+        m = x;
+    }
   return m;
 }
 
